@@ -17,11 +17,22 @@ public class SummoningSigilItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!level.isClientSide && level instanceof ServerLevel serverLevel) {
-            BlockPos spawnPos = player.blockPosition().relative(player.getDirection(), 4);
+            BlockPos basePos = player.blockPosition().relative(player.getDirection(), 4);
             var boss = ModEntities.NO_MOON_LORD.get().create(serverLevel);
             if (boss != null) {
-                boss.moveTo(spawnPos, player.getYRot(), 0.0F);
-                if (serverLevel.addFreshEntity(boss) && !player.getAbilities().instabuild) stack.shrink(1);
+                // Search nearby positions; consume the sigil only after successful spawn.
+                BlockPos[] candidates = new BlockPos[] {
+                        basePos, basePos.above(), basePos.north(), basePos.south(),
+                        basePos.east(), basePos.west(), basePos.above(2)
+                };
+                for (BlockPos spawnPos : candidates) {
+                    boss.moveTo(spawnPos.getX() + 0.5D, spawnPos.getY(), spawnPos.getZ() + 0.5D,
+                            player.getYRot(), 0.0F);
+                    if (serverLevel.noCollision(boss) && serverLevel.addFreshEntity(boss)) {
+                        if (!player.getAbilities().instabuild) stack.shrink(1);
+                        break;
+                    }
+                }
             }
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
