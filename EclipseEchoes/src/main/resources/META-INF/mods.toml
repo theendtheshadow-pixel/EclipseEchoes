@@ -5,6 +5,7 @@ license="All Rights Reserved"
 modId="eclipseechoes"
 version="${version}"
 displayName="Eclipse Echoes / 影蚀回响"
+logoFile="icon.png"
 authors="theendtheshadow-pixel"
 description='''A dark fantasy expansion about the shadow ore, the Shadow Walker, and the Lord of the Moonless Void.'''
 [[dependencies.eclipseechoes]]
