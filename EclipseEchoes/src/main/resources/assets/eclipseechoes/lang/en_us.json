@@ -1,0 +1,13 @@
+{
+  "item.eclipseechoes.shadow_ingot": "Shadow Ingot",
+  "item.eclipseechoes.shadow_dust": "Shadow Dust",
+  "item.eclipseechoes.void_heart": "Void Heart",
+  "item.eclipseechoes.dusk_edge": "Dusk Edge",
+  "item.eclipseechoes.shadow_walker_spawn_egg": "Shadow Walker Spawn Egg",
+  "item.eclipseechoes.summoning_sigil": "Moonless Summoning Sigil",
+  "block.eclipseechoes.shadow_ore": "Shadow Ore",
+  "block.eclipseechoes.deep_shadow_ore": "Deep Shadow Ore",
+  "block.eclipseechoes.eclipse_altar": "Eclipse Altar",
+  "entity.eclipseechoes.shadow_walker": "Shadow Walker",
+  "entity.eclipseechoes.no_moon_lord": "Lord of the Moonless Void"
+}

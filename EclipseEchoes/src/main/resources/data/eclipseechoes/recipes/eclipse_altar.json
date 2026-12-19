@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["ODO", "SIS", "OOO"],
+  "key": {
+    "O": {"item": "minecraft:obsidian"},
+    "D": {"item": "eclipseechoes:shadow_dust"},
+    "S": {"item": "minecraft:polished_blackstone"},
+    "I": {"item": "eclipseechoes:shadow_ingot"}
+  },
+  "result": {"item": "eclipseechoes:eclipse_altar"}
+}
