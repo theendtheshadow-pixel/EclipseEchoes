@@ -1,0 +1,63 @@
+name: Forge Runtime Smoke Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dedicated-server-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.8'
+      - name: Generate Gradle Wrapper
+        working-directory: EclipseEchoes
+        run: gradle wrapper --gradle-version 8.8
+      - name: Build mod
+        working-directory: EclipseEchoes
+        run: ./gradlew build
+      - name: Launch Forge server and verify startup
+        working-directory: EclipseEchoes
+        shell: bash
+        run: |
+          mkdir -p run
+          printf 'eula=true\n' > run/eula.txt
+          ./gradlew runServer --no-daemon > server-console.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+
+          log_file="run/logs/latest.log"
+          for attempt in $(seq 1 180); do
+            if grep -q 'Done (' "$log_file" 2>/dev/null; then
+              echo "Forge server reached the ready state."
+              tail -n 80 "$log_file"
+              exit 0
+            fi
+
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              echo "Forge server process exited before becoming ready."
+              cat server-console.log
+              [ -f "$log_file" ] && cat "$log_file"
+              exit 1
+            fi
+
+            sleep 1
+          done
+
+          echo "Timed out waiting for Forge server startup."
+          cat server-console.log
+          [ -f "$log_file" ] && tail -n 200 "$log_file"
+          exit 1
