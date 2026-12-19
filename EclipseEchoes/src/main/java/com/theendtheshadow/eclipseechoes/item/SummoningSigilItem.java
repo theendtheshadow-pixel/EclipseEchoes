@@ -29,7 +29,7 @@ public class SummoningSigilItem extends Item {
 
         BlockPos altarPos = findNearbyAltar(serverLevel, player.blockPosition());
         if (altarPos == null) {
-            player.displayClientMessage(Component.literal("The sigil requires an Eclipse Altar nearby."), true);
+            player.displayClientMessage(Component.translatable("message.eclipseechoes.summoning_sigil.no_altar"), true);
             serverLevel.playSound(null, player.blockPosition(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 0.5F, 0.7F);
             return InteractionResultHolder.fail(stack);
         }
@@ -38,7 +38,7 @@ public class SummoningSigilItem extends Item {
                 com.theendtheshadow.eclipseechoes.entity.NoMoonLord.class,
                 player.getBoundingBox().inflate(BOSS_EXCLUSION_RADIUS)).isEmpty();
         if (bossAlreadyPresent) {
-            player.displayClientMessage(Component.literal("The Lord of the Moonless Void is already present."), true);
+            player.displayClientMessage(Component.translatable("message.eclipseechoes.summoning_sigil.boss_present"), true);
             return InteractionResultHolder.fail(stack);
         }
 
@@ -57,12 +57,12 @@ public class SummoningSigilItem extends Item {
             if (serverLevel.noCollision(boss) && serverLevel.addFreshEntity(boss)) {
                 if (!player.getAbilities().instabuild) stack.shrink(1);
                 serverLevel.playSound(null, altarPos, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 1.0F, 0.8F);
-                player.displayClientMessage(Component.literal("The Lord of the Moonless Void has awakened."), true);
+                player.displayClientMessage(Component.translatable("message.eclipseechoes.summoning_sigil.awakened"), true);
                 return InteractionResultHolder.sidedSuccess(stack, false);
             }
         }
 
-        player.displayClientMessage(Component.literal("The altar is obstructed. Clear the space above it."), true);
+        player.displayClientMessage(Component.translatable("message.eclipseechoes.summoning_sigil.obstructed"), true);
         return InteractionResultHolder.fail(stack);
     }
 
