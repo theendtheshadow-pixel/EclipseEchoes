@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EIE",
+    "DSD",
+    "EIE"
+  ],
+  "key": {
+    "E": { "item": "eclipseechoes:echo_shard" },
+    "I": { "item": "eclipseechoes:shadow_ingot" },
+    "D": { "item": "eclipseechoes:shadow_dust" },
+    "S": { "item": "minecraft:compass" }
+  },
+  "result": {
+    "item": "eclipseechoes:relic_summoner",
+    "count": 1
+  }
+}
