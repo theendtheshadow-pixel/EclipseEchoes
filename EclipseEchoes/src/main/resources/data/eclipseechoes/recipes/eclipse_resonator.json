@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "eclipseechoes:echo_shard" },
+    { "item": "eclipseechoes:shadow_ingot" },
+    { "item": "eclipseechoes:shadow_dust" }
+  ],
+  "result": {
+    "item": "eclipseechoes:eclipse_resonator",
+    "count": 1
+  }
+}
