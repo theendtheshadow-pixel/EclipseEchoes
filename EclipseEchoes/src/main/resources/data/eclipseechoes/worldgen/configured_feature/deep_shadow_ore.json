@@ -6,10 +6,8 @@
     "targets": [
       {
         "target": {
-          "predicate": {
-            "type": "minecraft:tag_match",
-            "tag": "minecraft:deepslate_ore_replaceables"
-          }
+          "predicate_type": "minecraft:tag_match",
+          "tag": "minecraft:deepslate_ore_replaceables"
         },
         "state": {
           "Name": "eclipseechoes:deep_shadow_ore"
