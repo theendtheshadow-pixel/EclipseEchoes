@@ -61,3 +61,14 @@ jobs:
           cat server-console.log
           [ -f "$log_file" ] && tail -n 200 "$log_file"
           exit 1
+
+      - name: Upload Forge startup logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: forge-runtime-logs
+          path: |
+            EclipseEchoes/server-console.log
+            EclipseEchoes/run/logs/latest.log
+          if-no-files-found: warn
+          retention-days: 7
