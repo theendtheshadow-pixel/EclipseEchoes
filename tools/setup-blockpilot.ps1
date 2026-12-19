@@ -13,10 +13,10 @@ if (-not (Test-Path -LiteralPath $GameDir -PathType Container)) {
 $modsDir = Join-Path $GameDir "mods"
 New-Item -ItemType Directory -Path $modsDir -Force | Out-Null
 
-# Pinned Blockpilot release for Minecraft 1.20.1 Forge (CurseForge file ID 9975403).
-$jarName = "blockpilot-1.5.0-1.20.1-forge.jar"
+# Pinned Blockpilot release for Minecraft 1.20.1 Forge (CurseForge file ID 10120764).
+$jarName = "blockpilot-1.7.0-1.20.1-forge.jar"
 $target = Join-Path $modsDir $jarName
-$url = "https://www.cursemaven.com/curse/maven/blockpilot-1778878/9975403/blockpilot-1778878-9975403.jar"
+$url = "https://www.cursemaven.com/curse/maven/blockpilot-1778878/10120764/blockpilot-1778878-10120764.jar"
 
 if (Test-Path -LiteralPath $target) {
     Write-Host "Already installed: $target"
@@ -24,7 +24,7 @@ if (Test-Path -LiteralPath $target) {
 }
 
 $temp = Join-Path $env:TEMP $jarName
-Write-Host "Downloading Blockpilot 1.5.0 for Forge 1.20.1..."
+Write-Host "Downloading Blockpilot 1.7.0 for Forge 1.20.1..."
 Invoke-WebRequest -Uri $url -OutFile $temp
 
 # Validate downloaded file is a ZIP/JAR container before copying.
