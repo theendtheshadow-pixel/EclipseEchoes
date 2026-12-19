@@ -18,8 +18,10 @@ public final class ModItems {
     public static final RegistryObject<Item> SHADOW_ORE_ITEM = ITEMS.register("shadow_ore", () -> new BlockItem(ModBlocks.SHADOW_ORE.get(), new Item.Properties()));
     public static final RegistryObject<Item> DEEP_SHADOW_ORE_ITEM = ITEMS.register("deep_shadow_ore", () -> new BlockItem(ModBlocks.DEEP_SHADOW_ORE.get(), new Item.Properties()));
     public static final RegistryObject<Item> ECLIPSE_ALTAR_ITEM = ITEMS.register("eclipse_altar", () -> new BlockItem(ModBlocks.ECLIPSE_ALTAR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SHADOW_BRICKS_ITEM = ITEMS.register("shadow_bricks", () -> new BlockItem(ModBlocks.SHADOW_BRICKS.get(), new Item.Properties()));
     public static final RegistryObject<Item> SHADOW_INGOT = ITEMS.register("shadow_ingot", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> SHADOW_DUST = ITEMS.register("shadow_dust", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ECHO_SHARD = ITEMS.register("echo_shard", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> VOID_HEART = ITEMS.register("void_heart", () -> new Item(new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> DUSK_EDGE = ITEMS.register("dusk_edge", () -> new SwordItem(Tiers.DIAMOND, 4, -2.4F, new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> SHADOW_WALKER_SPAWN_EGG = ITEMS.register("shadow_walker_spawn_egg", () ->

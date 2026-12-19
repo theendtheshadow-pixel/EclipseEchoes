@@ -23,6 +23,9 @@ public final class ModBlocks {
     public static final RegistryObject<Block> ECLIPSE_ALTAR = BLOCKS.register("eclipse_altar", () ->
             new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(4.0F, 8.0F)
                     .requiresCorrectToolForDrops().lightLevel(state -> 5)));
+    public static final RegistryObject<Block> SHADOW_BRICKS = BLOCKS.register("shadow_bricks", () ->
+            new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(3.5F, 6.0F)
+                    .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
 
     private ModBlocks() {}
 }

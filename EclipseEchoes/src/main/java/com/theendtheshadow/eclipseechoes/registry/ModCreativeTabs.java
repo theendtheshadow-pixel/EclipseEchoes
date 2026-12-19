@@ -20,8 +20,10 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.SHADOW_ORE.get());
                         output.accept(ModBlocks.DEEP_SHADOW_ORE.get());
                         output.accept(ModBlocks.ECLIPSE_ALTAR.get());
+                        output.accept(ModBlocks.SHADOW_BRICKS.get());
                         output.accept(ModItems.SHADOW_INGOT.get());
                         output.accept(ModItems.SHADOW_DUST.get());
+                        output.accept(ModItems.ECHO_SHARD.get());
                         output.accept(ModItems.VOID_HEART.get());
                         output.accept(ModItems.DUSK_EDGE.get());
                         output.accept(ModItems.SHADOW_WALKER_SPAWN_EGG.get());
