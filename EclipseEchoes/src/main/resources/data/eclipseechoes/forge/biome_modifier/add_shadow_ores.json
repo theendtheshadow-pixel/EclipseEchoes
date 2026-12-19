@@ -2,7 +2,8 @@
   "type": "forge:add_features",
   "biomes": "#minecraft:is_overworld",
   "features": [
-    "eclipseechoes:shadow_ore"
+    "eclipseechoes:shadow_ore",
+    "eclipseechoes:deep_shadow_ore"
   ],
   "step": "underground_ores"
 }
