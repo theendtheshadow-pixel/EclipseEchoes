@@ -20,6 +20,8 @@ public class NoMoonLordModel extends HumanoidModel<NoMoonLord> {
     public static LayerDefinition createBodyLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("hat", CubeListBuilder.create()
+                .texOffs(32, 0).addBox(-5F, -9F, -5F, 10F, 10F, 10F), PartPose.ZERO);
         root.addOrReplaceChild("head", CubeListBuilder.create()
                 .texOffs(0, 0).addBox(-4F, -8F, -4F, 8F, 8F, 8F)
                 .texOffs(32, 0).addBox(-5F, -9F, -5F, 10F, 10F, 10F),
