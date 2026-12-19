@@ -1,6 +1,7 @@
 package com.theendtheshadow.eclipseechoes;
 
 import com.theendtheshadow.eclipseechoes.registry.ModBlocks;
+import com.theendtheshadow.eclipseechoes.registry.ModCreativeTabs;
 import com.theendtheshadow.eclipseechoes.registry.ModEntities;
 import com.theendtheshadow.eclipseechoes.registry.ModItems;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -16,5 +17,6 @@ public class EclipseEchoes {
         ModBlocks.BLOCKS.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModEntities.ENTITY_TYPES.register(modBus);
+        ModCreativeTabs.TABS.register(modBus);
     }
 }
