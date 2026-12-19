@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "SES",
-    "EHE",
+    "EIE",
     "SES"
   ],
   "key": {
@@ -12,8 +12,8 @@
     "E": {
       "item": "eclipseechoes:echo_shard"
     },
-    "H": {
-      "item": "eclipseechoes:void_heart"
+    "I": {
+      "item": "eclipseechoes:shadow_ingot"
     }
   },
   "result": {
