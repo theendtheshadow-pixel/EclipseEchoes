@@ -50,7 +50,7 @@ public class NoMoonLord extends Monster {
         // non-creative players. The effect and damage are server-authoritative.
         for (Player player : this.level().getEntitiesOfClass(Player.class,
                 this.getBoundingBox().inflate(ECLIPSE_PULSE_RADIUS),
-                target -> target.isAlive() && !target.getAbilities().instabuild && !target.isSpectator())) {
+                target -> target.isAlive() && !target.getAbilities().instabuild && !target.isSpectator() && this.hasLineOfSight(target))) {
             if (this.distanceToSqr(player) <= ECLIPSE_PULSE_RADIUS * ECLIPSE_PULSE_RADIUS) {
                 player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0));
                 player.hurt(this.damageSources().mobAttack(this), 4.0F);
