@@ -1,10 +1,23 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [" D ", "EHE", " D "],
+  "pattern": [
+    "SES",
+    "EHE",
+    "SES"
+  ],
   "key": {
-    "D": {"item": "eclipseechoes:shadow_dust"},
-    "E": {"item": "minecraft:ender_eye"},
-    "H": {"item": "eclipseechoes:shadow_ingot"}
+    "S": {
+      "item": "eclipseechoes:shadow_dust"
+    },
+    "E": {
+      "item": "eclipseechoes:echo_shard"
+    },
+    "H": {
+      "item": "eclipseechoes:void_heart"
+    }
   },
-  "result": {"item": "eclipseechoes:summoning_sigil", "count": 1}
+  "result": {
+    "item": "eclipseechoes:summoning_sigil",
+    "count": 1
+  }
 }

@@ -1,13 +1,15 @@
 {
   "type": "minecraft:ore",
   "config": {
-    "size": 4,
-    "discard_chance_on_air_exposure": 0.0,
+    "size": 5,
+    "discard_chance_on_air_exposure": 0,
     "targets": [
       {
         "target": {
-          "predicate_type": "minecraft:tag_match",
-          "tag": "minecraft:deepslate_ore_replaceables"
+          "predicate": {
+            "type": "minecraft:tag_match",
+            "tag": "minecraft:deepslate_ore_replaceables"
+          }
         },
         "state": {
           "Name": "eclipseechoes:deep_shadow_ore"

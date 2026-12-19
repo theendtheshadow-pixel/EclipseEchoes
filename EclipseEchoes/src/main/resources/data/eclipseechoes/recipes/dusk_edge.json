@@ -1,1 +1,22 @@
-{"type":"minecraft:crafting_shaped","pattern":[" D "," D "," S "],"key":{"D":{"item":"eclipseechoes:shadow_ingot"},"S":{"item":"minecraft:stick"}},"result":{"item":"eclipseechoes:dusk_edge"}}
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    " SE",
+    " I "
+  ],
+  "key": {
+    "S": {
+      "item": "eclipseechoes:shadow_ingot"
+    },
+    "E": {
+      "item": "eclipseechoes:echo_shard"
+    },
+    "I": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "eclipseechoes:dusk_edge"
+  }
+}

@@ -1,12 +1,22 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "ingredients": [
-    { "item": "eclipseechoes:echo_shard" },
-    { "item": "eclipseechoes:shadow_ingot" },
-    { "item": "eclipseechoes:shadow_dust" }
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "DHD",
+    " E "
   ],
+  "key": {
+    "E": {
+      "item": "eclipseechoes:echo_shard"
+    },
+    "D": {
+      "item": "eclipseechoes:shadow_dust"
+    },
+    "H": {
+      "item": "eclipseechoes:void_heart"
+    }
+  },
   "result": {
-    "item": "eclipseechoes:eclipse_resonator",
-    "count": 1
+    "item": "eclipseechoes:eclipse_resonator"
   }
 }
