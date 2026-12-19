@@ -11,12 +11,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * A relic compass that guides its holder toward the nearest Eclipse Altar.
- * Searches a bounded 48-block sphere on use; performs no world mutation.
- */
+/** A relic compass that guides its holder toward the nearest Eclipse Altar. */
 public class RelicSummonerItem extends Item {
-    private static final int SEARCH_RADIUS = 48;
+    // Keep the search bounded to avoid excessive world/chunk reads on use.
+    private static final int SEARCH_RADIUS = 24;
 
     public RelicSummonerItem(Properties properties) {
         super(properties);
@@ -45,7 +43,9 @@ public class RelicSummonerItem extends Item {
                         : relative >= -157.5 && relative < -112.5 ? "back_left"
                         : relative >= -112.5 && relative < -67.5 ? "left" : "forward_left";
                 player.displayClientMessage(Component.translatable(
-                        "message.eclipseechoes.relic_summoner.found", direction, Math.round(distance)), true);
+                        "message.eclipseechoes.relic_summoner.found",
+                        Component.translatable("message.eclipseechoes.relic_summoner.direction." + direction),
+                        Math.round(distance)), true);
                 player.getCooldowns().addCooldown(this, 40);
             }
         }
@@ -55,14 +55,16 @@ public class RelicSummonerItem extends Item {
     private BlockPos findNearestAltar(Level level, BlockPos origin) {
         BlockPos best = null;
         double bestDistance = (double) SEARCH_RADIUS * SEARCH_RADIUS;
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int x = -SEARCH_RADIUS; x <= SEARCH_RADIUS; x++) {
             for (int y = -SEARCH_RADIUS; y <= SEARCH_RADIUS; y++) {
                 for (int z = -SEARCH_RADIUS; z <= SEARCH_RADIUS; z++) {
-                    if (x * x + y * y + z * z > bestDistance) continue;
-                    BlockPos pos = origin.offset(x, y, z);
-                    if (level.getBlockState(pos).is(ModBlocks.ECLIPSE_ALTAR.get())) {
-                        best = pos;
-                        bestDistance = origin.distSqr(pos);
+                    double distance = (double) x * x + (double) y * y + (double) z * z;
+                    if (distance > bestDistance) continue;
+                    cursor.set(origin.getX() + x, origin.getY() + y, origin.getZ() + z);
+                    if (level.getBlockState(cursor).is(ModBlocks.ECLIPSE_ALTAR.get())) {
+                        best = cursor.immutable();
+                        bestDistance = distance;
                     }
                 }
             }
