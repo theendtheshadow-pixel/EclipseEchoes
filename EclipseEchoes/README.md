@@ -22,7 +22,7 @@ The workflow at `.github/workflows/build.yml` runs on pushes to `main`/`master`,
 - Shadow Ingot and Shadow Dust materials
 - Dusk Edge sword
 - Shadow Walker hostile mob and spawn egg
-- Lord of the Moonless Void boss prototype
+- Lord of the Moonless Void boss prototype (periodic eclipse pulse; pulse respects line of sight)
 - Summoning Sigil item that summons the boss
 - Void Heart boss drop
 - Eclipse Altar block
