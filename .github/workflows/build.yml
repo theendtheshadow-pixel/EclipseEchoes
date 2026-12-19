@@ -1,0 +1,36 @@
+name: Build Minecraft Mod
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - name: Generate Gradle Wrapper
+        working-directory: EclipseEchoes
+        run: gradle wrapper --gradle-version 8.8
+      - name: Build
+        working-directory: EclipseEchoes
+        run: ./gradlew build
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: EclipseEchoes-build
+          path: EclipseEchoes/build/libs/*.jar
+          if-no-files-found: error
