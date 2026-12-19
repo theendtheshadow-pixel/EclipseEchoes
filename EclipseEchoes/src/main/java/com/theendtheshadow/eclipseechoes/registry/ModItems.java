@@ -5,6 +5,7 @@ import com.theendtheshadow.eclipseechoes.entity.NoMoonLord;
 import com.theendtheshadow.eclipseechoes.item.SummoningSigilItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tiers;
 import net.minecraftforge.registries.DeferredRegister;
@@ -22,7 +23,7 @@ public final class ModItems {
     public static final RegistryObject<Item> VOID_HEART = ITEMS.register("void_heart", () -> new Item(new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> DUSK_EDGE = ITEMS.register("dusk_edge", () -> new SwordItem(Tiers.DIAMOND, 4, -2.4F, new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> SHADOW_WALKER_SPAWN_EGG = ITEMS.register("shadow_walker_spawn_egg", () ->
-            new net.minecraft.world.item.SpawnEggItem(ModEntities.SHADOW_WALKER, 0x171323, 0x7050A8, new Item.Properties()));
+            new ForgeSpawnEggItem(ModEntities.SHADOW_WALKER, 0x171323, 0x7050A8, new Item.Properties()));
     public static final RegistryObject<Item> SUMMONING_SIGIL = ITEMS.register("summoning_sigil", () -> new SummoningSigilItem(new Item.Properties().stacksTo(16).fireResistant()));
 
     private ModItems() {}
