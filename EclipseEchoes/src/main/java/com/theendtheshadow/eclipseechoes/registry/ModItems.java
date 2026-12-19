@@ -2,6 +2,7 @@ package com.theendtheshadow.eclipseechoes.registry;
 
 import com.theendtheshadow.eclipseechoes.EclipseEchoes;
 import com.theendtheshadow.eclipseechoes.item.EclipseResonatorItem;
+import com.theendtheshadow.eclipseechoes.item.RelicSummonerItem;
 import com.theendtheshadow.eclipseechoes.item.SummoningSigilItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -24,6 +25,7 @@ public final class ModItems {
     public static final RegistryObject<Item> ECHO_SHARD = ITEMS.register("echo_shard", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> VOID_HEART = ITEMS.register("void_heart", () -> new Item(new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> ECLIPSE_RESONATOR = ITEMS.register("eclipse_resonator", () -> new EclipseResonatorItem(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> RELIC_SUMMONER = ITEMS.register("relic_summoner", () -> new RelicSummonerItem(new Item.Properties().stacksTo(1).fireResistant()));
     public static final RegistryObject<Item> DUSK_EDGE = ITEMS.register("dusk_edge", () -> new SwordItem(Tiers.DIAMOND, 4, -2.4F, new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> SHADOW_WALKER_SPAWN_EGG = ITEMS.register("shadow_walker_spawn_egg", () ->
             new ForgeSpawnEggItem(ModEntities.SHADOW_WALKER, 0x171323, 0x7050A8, new Item.Properties()));
