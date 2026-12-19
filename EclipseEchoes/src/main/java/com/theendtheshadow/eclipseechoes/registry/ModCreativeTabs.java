@@ -26,6 +26,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.ECHO_SHARD.get());
                         output.accept(ModItems.VOID_HEART.get());
                         output.accept(ModItems.ECLIPSE_RESONATOR.get());
+                        output.accept(ModItems.RELIC_SUMMONER.get());
                         output.accept(ModItems.DUSK_EDGE.get());
                         output.accept(ModItems.SHADOW_WALKER_SPAWN_EGG.get());
                         output.accept(ModItems.SUMMONING_SIGIL.get());
