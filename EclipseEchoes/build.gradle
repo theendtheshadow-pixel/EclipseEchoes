@@ -6,7 +6,7 @@ plugins {
 }
 
 group = 'com.theendtheshadow'
-version = '0.4.6'
+version = '0.4.7'
 archivesBaseName = 'EclipseEchoes'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
