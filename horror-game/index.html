@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你不该在这里</title>
+<style>
+:root{--red:#b20d18;--bg:#08090b;--text:#c7c7c7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at center,#151619 0,#08090b 70%);color:var(--text);font:16px/1.7 "Courier New",monospace;min-height:100vh;display:grid;place-items:center;overflow-x:hidden}
+body.glitch{animation:shake .14s 4}@keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(2px,-1px)}75%{transform:translate(-2px,1px)}}
+#scan{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.15) 3px 4px);opacity:.45}
+main{width:min(760px,92vw);border:1px solid #333;padding:clamp(20px,5vw,46px);box-shadow:0 0 60px #000;position:relative}
+small,.muted{color:#666}h1{font-weight:400;letter-spacing:.22em;color:#eee;font-size:clamp(22px,5vw,34px)}#status{color:var(--red);font-size:12px;letter-spacing:.15em}
+#scene{min-height:210px;white-space:pre-wrap;margin:28px 0;color:#bbb}button{background:#101113;color:#aaa;border:1px solid #484848;padding:12px 16px;font:inherit;cursor:pointer;margin:5px;transition:.2s}button:hover{color:#eee;border-color:#999;background:#1b1b1d}button:focus{outline:1px solid var(--red)}
+#choices{display:flex;flex-wrap:wrap;gap:7px}#log{margin-top:22px;font-size:12px;color:#555;min-height:28px}#counter{position:absolute;right:22px;top:18px;color:#444;font-size:12px}
+#entity{position:fixed;inset:0;display:none;pointer-events:none;place-items:center;font-size:min(30vw,200px);color:#180306;text-shadow:0 0 25px #900;opacity:.7;z-index:-1}
+</style>
+</head>
+<body><div id="scan"></div><div id="entity">◉</div>
+<main><div id="counter">记录 00</div><div id="status">系统状态：正常</div><h1>你不该在这里</h1><small>一段关于房间、记忆，以及某个不肯离开的东西的记录。</small>
+<div id="scene">你醒来时，房间里只有一扇门和一台旧终端。\n\n终端上显示着：\n“请确认你是独自一人。”</div>
+<div id="choices"><button onclick="start()">我独自一人。 [开始]</button></div><div id="log">建议戴上耳机。声音并非必需。</div></main>
+<script>
+const scene=document.querySelector('#scene'),choices=document.querySelector('#choices'),status=document.querySelector('#status'),counter=document.querySelector('#counter'),entity=document.querySelector('#entity');
+let step=0,seen=[],started=false;
+const scenes=[
+["你按下确认键。屏幕闪了一下。\n\n“很好。我们可以开始了。”","检查门","查看终端"],
+["门没有把手。你记得它刚才有。\n\n终端发出轻微的嗡鸣。","敲门","读终端"],
+["终端显示一张模糊的房间照片。\n照片里，你正站在终端前。\n\n拍摄时间：明天。","关闭屏幕","仔细看照片"],
+["你听见身后有椅子拖动的声音。\n房间里没有椅子。","回头","不要回头"],
+["屏幕上出现一行字：\n“你每次都选择回头。”\n\n你不记得自己来过。","继续","问它是谁"],
+["它回答：\n“我不是在这里。我在你离开之后。”","开门","关掉终端"],
+["门开了。门外是同一间房间。\n只是终端前多了一个人影。\n它没有动。","走进去","后退"],
+["你退后一步。屏幕亮起：\n“别让它知道你看见了。”","假装没看见","看向人影"],
+["人影的头缓慢地转向你。\n终端开始输入：\n“终于轮到你——”","拔掉电源","等待"],
+["电源已经拔掉了。\n屏幕仍然亮着。\n\n“你可以结束游戏。”\n“但你确定你是从游戏里出去的吗？”","结束记录","再看一次"]
+];
+function start(){started=true;step=0;render();}
+function render(){
+counter.textContent='记录 '+String(step).padStart(2,'0');
+const data=scenes[Math.min(step,scenes.length-1)];
+scene.textContent=data[0];choices.innerHTML='';
+data.slice(1).forEach((label,i)=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>advance(i);choices.appendChild(b)});
+if(step===3||step===6||step===8){document.body.classList.add('glitch');entity.style.display='grid';status.textContent='系统状态：未知';status.style.color='#d11';}
+else {document.body.classList.remove('glitch');entity.style.display='none';status.textContent=step>4?'系统状态：有人正在读取':'系统状态：正常';}
+if(step===9){choices.innerHTML='';let b=document.createElement('button');b.textContent='结束记录';b.onclick=()=>{scene.textContent='记录已结束。\n\n……\n\n你仍然在房间里。';choices.innerHTML='<button onclick="location.reload()">重新开始</button>';status.textContent='系统状态：记录结束';};choices.appendChild(b);}
+}
+function advance(choice){
+seen.push(step+':'+choice);step=Math.min(step+1,9);
+if(Math.random()<.25){scene.textContent='';setTimeout(render,900);status.textContent='系统状态：错误';}
+else render();
+if(step===5&&Math.random()<.6){setTimeout(()=>{document.title='我看见你了';},1200)}
+}
+setTimeout(()=>{if(!started){document.title='你不该在这里';}},6000);
+</script></body></html>
