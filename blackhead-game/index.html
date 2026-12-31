@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>黑头清理大师</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Microsoft YaHei",sans-serif;background:linear-gradient(135deg,#fff0f3,#fce4ec);color:#55343e;display:flex;justify-content:center;min-height:100vh;padding:16px}
+main{width:min(100%,520px);text-align:center}.panel{background:#fff9fb;border:2px solid #ffd2df;border-radius:24px;padding:18px;box-shadow:0 10px 30px #c76b8720}
+h1{margin:5px 0;color:#d94f7a;font-size:clamp(24px,6vw,34px)}p{margin:8px 0 14px;color:#946a78}
+.stats{display:flex;justify-content:space-around;gap:8px;margin:12px 0}.stat{background:#ffe7ef;border-radius:14px;padding:8px 12px;flex:1;font-weight:700}.stat span{display:block;color:#d94f7a;font-size:23px}
+#face{position:relative;margin:14px auto;width:min(100%,390px);aspect-ratio:1;background:radial-gradient(ellipse at 50% 42%,#ffe2cf,#f7c6aa 70%,#efb092);border-radius:48% 48% 45% 45%;overflow:hidden;box-shadow:inset 0 -12px 22px #d38c7540;touch-action:manipulation}
+.eye{position:absolute;top:27%;width:13%;height:7%;background:#573b35;border-radius:50%}.eye.left{left:26%}.eye.right{right:26%}
+.blush{position:absolute;top:43%;width:17%;height:9%;background:#f58c9e66;border-radius:50%}.blush.left{left:13%}.blush.right{right:13%}
+.nose{position:absolute;left:28%;top:33%;width:44%;height:50%;border-radius:50% 50% 44% 44%;background:radial-gradient(ellipse at 50% 30%,#ffd6bd,#f2ad91 80%);box-shadow:inset 0 -8px 14px #c97e6940}
+.nostril{position:absolute;bottom:19%;width:18%;height:9%;background:#9b5c50;border-radius:50%}.nostril.l{left:25%}.nostril.r{right:25%}
+#spots{position:absolute;inset:0}.spot{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#555,#171717 65%,#080808);border:1px solid #6e4b43;box-shadow:0 1px 2px #6d3a2c;cursor:pointer;transform:translate(-50%,-50%);animation:pop .18s ease-out}.spot:active{transform:translate(-50%,-50%) scale(.8)}@keyframes pop{from{scale:0}to{scale:1}}
+.spot.done{background:#ffdfd2;border:1px solid #d99c84;box-shadow:none;cursor:default}
+button{border:0;border-radius:16px;background:#e85b85;color:white;font-size:17px;font-weight:700;padding:13px 22px;box-shadow:0 4px 0 #bd3c64;cursor:pointer;margin:8px}button:active{transform:translateY(3px);box-shadow:0 1px 0 #bd3c64}button.secondary{background:#f4a4bb;box-shadow:0 4px 0 #d67b98}
+#message{font-weight:700;color:#d94f7a;min-height:24px}
+small{display:block;color:#b08b98;margin-top:10px}
+</style></head>
+<body><main><section class="panel"><h1>🧼 黑头清理大师</h1><p>点击鼻子上的黑头，把它们清理干净！连击越多，得分越高。</p>
+<div class="stats"><div class="stat">得分<span id="score">0</span></div><div class="stat">剩余黑头<span id="left">24</span></div><div class="stat">时间<span id="time">45</span></div></div>
+<div id="face" aria-label="卡通脸部鼻子清理区"><div class="eye left"></div><div class="eye right"></div><div class="blush left"></div><div class="blush right"></div><div class="nose"><div class="nostril l"></div><div class="nostril r"></div></div><div id="spots"></div></div>
+<div id="message">准备好了吗？开始清理！</div><button id="start">开始游戏</button><button class="secondary" id="reset">重新开始</button><small>纯娱乐小游戏，请勿模仿用力挤压真实皮肤。</small></section></main>
+<script>
+const spots=document.querySelector('#spots'),scoreEl=document.querySelector('#score'),leftEl=document.querySelector('#left'),timeEl=document.querySelector('#time'),msg=document.querySelector('#message'),start=document.querySelector('#start');
+let score=0,left=24,time=45,active=false,timer=null,combo=0,last=0;
+function makeSpots(){spots.innerHTML='';for(let i=0;i<24;i++){let s=document.createElement('button');s.className='spot';s.setAttribute('aria-label','清理黑头');s.style.left=(34+Math.random()*32)+'%';s.style.top=(43+Math.random()*38)+'%';s.style.width=(9+Math.random()*6)+'px';s.style.height=s.style.width;s.onclick=()=>{if(!active||s.classList.contains('done'))return;let now=Date.now();combo=now-last<1300?combo+1:1;last=now;s.classList.add('done');s.disabled=true;score+=10+Math.min(combo,10)*2;left--;scoreEl.textContent=score;leftEl.textContent=left;msg.textContent=combo>1?'✨ '+combo+' 连击！清理得漂亮！':'噗！成功清理一个黑头';if(left===0)finish('🎉 鼻子清洁完成！最终得分：'+score);};spots.appendChild(s)}}
+function begin(){clearInterval(timer);score=0;left=24;time=45;combo=0;last=0;active=true;scoreEl.textContent=score;leftEl.textContent=left;timeEl.textContent=time;msg.textContent='开始清理！';start.textContent='游戏进行中';makeSpots();timer=setInterval(()=>{time--;timeEl.textContent=time;if(time<=0)finish('⏰ 时间到！清理了 '+(24-left)+' 个黑头，得分 '+score)},1000)}
+function finish(text){active=false;clearInterval(timer);timer=null;start.textContent='再玩一次';msg.textContent=text}
+start.onclick=begin;document.querySelector('#reset').onclick=()=>{clearInterval(timer);active=false;score=0;left=24;time=45;scoreEl.textContent=0;leftEl.textContent=24;timeEl.textContent=45;msg.textContent='准备好了吗？开始清理！';start.textContent='开始游戏';makeSpots()};
+makeSpots();
+</script></body></html>
